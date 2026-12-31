@@ -240,6 +240,14 @@
         font-weight: 700;
         text-decoration: none;
       }
+      .share-btn {
+        display: flex;
+        justify-content: center;
+        width: fit-content;
+        margin: 0.75rem auto 0;
+        background: #101010;
+        color: #fff;
+      }
       .save .note { font-size: 0.75rem; }
 
       /* 花びら */
@@ -328,6 +336,7 @@
           <p class="message" id="message"></p>
           <div class="save">
             <a class="save-btn" id="save-btn" href="#" download>結果の画像を保存する</a>
+            <a class="save-btn share-btn" id="share-btn" target="_blank" rel="noopener noreferrer">結果をXにシェア</a>
             <p class="note">おみくじは1人1回だけです。この結果があなたの2027年の運勢です。</p>
           </div>
         </section>
@@ -458,6 +467,10 @@
           dl.appendChild(row);
         });
         document.getElementById("message").textContent = MSG;
+        var shareText = "レイの大開運おみくじ2027で「" + result.fortune + "」が出ました！";
+        document.getElementById("share-btn").href =
+          "https://twitter.com/intent/tweet?text=" + encodeURIComponent(shareText) +
+          "&url=" + encodeURIComponent("https://uranairei.github.io/rei-omikuji/");
         var save = document.getElementById("save-btn");
         save.href = result.image;
         save.setAttribute("download", "daikaiun-omikuji-" + result.id + ".png");
